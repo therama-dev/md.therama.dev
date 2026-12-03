@@ -40,6 +40,8 @@ export default defineConfig(({ command }) => ({
       server: { entry: "server" },
     }),
     react(),
-    ...(command === "build" ? [nitro({ preset: "cloudflare-module" })] : []),
+    ...(command === "build"
+      ? [nitro({ preset: process.env.VERCEL ? "vercel" : "cloudflare-module" })]
+      : []),
   ],
 }));
